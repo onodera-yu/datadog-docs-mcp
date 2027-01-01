@@ -1,0 +1,29 @@
+version: 2
+updates:
+  # Security updates for these dependencies are opened as soon as an alert is
+  # raised (requires "Dependabot security updates" in the repository settings).
+  # The schedule and cooldown below only apply to regular version updates.
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      python-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      python-minor-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
