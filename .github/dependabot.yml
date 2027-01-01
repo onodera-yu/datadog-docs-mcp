@@ -9,6 +9,14 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    # mcp 2.x removed mcp.server.fastmcp, which server.py still imports. Drop
+    # this once the code is migrated. update-types only filters version updates,
+    # so security updates are still proposed.
+    ignore:
+      - dependency-name: mcp
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "mcp[cli]"
+        update-types: ["version-update:semver-major"]
     groups:
       python-security:
         applies-to: security-updates
